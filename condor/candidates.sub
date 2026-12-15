@@ -1,0 +1,27 @@
+# Search for the transients closest to a neutrino pulse (Section 6.1, fig:ch6-kandidaten): 60 shards
+# (0-39 AMADEUS, 40-59 Pylos), about 230 events and two hours per shard. CPU only.
+# Before, on the login node: python pipeline/candidates.py saturation, then python pipeline/candidates.py list
+#   condor_submit condor/candidates.sub
+# A test first: condor_submit condor/candidates.sub N=1 EXTRA="--max-events 3"
+# Afterwards, on the login node: python pipeline/candidates.py join --out output/candidates
+if ! defined N
+  N = 60
+endif
+if ! defined EXTRA
+  EXTRA =
+endif
+if ! defined OUT
+  OUT = output/candidates
+endif
+
+executable     = condor/python.sh
+arguments      = pipeline/candidates.py run --shard $(Process) --out $(OUT) $(EXTRA)
+getenv         = ACOUSTICS_*
+request_cpus   = 4
+request_memory = 8G
+request_disk   = 2G
+request_gpus   = 0
+log            = output/logs/candidates_$(Process).log
+output         = output/logs/candidates_$(Process).out
+error          = output/logs/candidates_$(Process).err
+queue $(N)

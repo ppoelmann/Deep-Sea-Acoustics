@@ -333,6 +333,79 @@ def test_click_train_chains_and_tracks():
     assert list(nr) == [0, 1] * 5
 
 
+# --- mismatch and candidate search (Sections 5.2.1 and 6.1) ----------------------------------
+
+def test_noise_weighted_mismatch():
+    from acoustics import validation
+    rng = np.random.default_rng(3)
+    fs, n = 144000.0, 720
+    t = (np.arange(n) - n / 2) / fs
+    g = np.exp(-0.5 * (t / 1e-4) ** 2) * np.sin(2 * np.pi * 12e3 * t)
+    f_psd, psd = np.linspace(0, fs / 2, 65), np.ones(65)
+    assert abs(validation.noise_weighted_mismatch(g, g, f_psd, psd)) < 1e-9
+    assert abs(validation.noise_weighted_mismatch(3.0 * np.roll(g, 40), g, f_psd, psd)) < 1e-9   # scale and time shift
+    assert abs(validation.noise_weighted_mismatch(-g, g, f_psd, psd)) < 1e-9                    # constant phase
+    noisy = g + 0.2 * rng.standard_normal(n)
+    m = validation.noise_weighted_mismatch(noisy, g, f_psd, psd)
+    assert 0 < m < validation.noise_weighted_mismatch(rng.standard_normal(n), g, f_psd, psd) <= 100
+    # a noise spectrum that is high where the disturbance sits takes it out of the mismatch
+    tone = g + 0.5 * np.sin(2 * np.pi * 40e3 * t)
+    weighted = np.where(np.abs(f_psd - 40e3) < 3e3, 1e6, 1.0)
+    assert validation.noise_weighted_mismatch(tone, g, f_psd, weighted) < 0.1 * validation.noise_weighted_mismatch(tone, g, f_psd, psd)
+
+
+def test_candidate_similarity_finds_template_sign_and_shift():
+    from acoustics import candidates
+    rng = np.random.default_rng(4)
+    H, hc = candidates.HALF_FULL, candidates.HALF_CORE
+    t = (np.arange(2 * H) - H) / candidates.FS
+    bipolar = -t * np.exp(-0.5 * (t / 4e-5) ** 2)
+    ringing = np.exp(-0.5 * (t / 2e-4) ** 2) * np.sin(2 * np.pi * 30e3 * t)
+    full = np.array([v / np.linalg.norm(v) for v in (bipolar, ringing)])
+    core = np.array([v[H - hc:H + hc] / np.linalg.norm(v[H - hc:H + hc]) for v in (bipolar, ringing)])
+    names = ["bipolar", "ringing"]
+    rb = 1e-3 * rng.standard_normal(4000)
+    ip, shift = 2000, 7
+    rb[ip - H + shift:ip + H + shift] += bipolar / np.abs(bipolar).max()
+    s = candidates.similarity(rb, ip, names, core, full)
+    assert s["full_plus_template"] == "bipolar" and s["full_plus_lag"] == shift and s["full_plus"] > 0.99
+    assert s["core_template"] == "bipolar" and s["core"] > 0.99 and s["full"] == s["full_plus"]
+    s = candidates.similarity(-rb, ip, names, core, full)       # the inverted pulse: only the free sign finds it
+    assert s["full_minus"] > 0.99 and s["full_plus"] < 0.9 and s["core"] > 0.99 and s["full"] == s["full_minus"]
+
+
+def test_candidate_list_funnel_and_shards():
+    import pandas as pd
+    from acoustics import candidates
+
+    class Everything:
+        def contains(self, q, cycles):
+            return np.ones(len(q), bool)
+
+    rows = [  # run, time, peak frequency, elevation, group
+        ("A", 10.0, 10e3, 5.0, "alone"),          # no other event within 3 s: survives the funnel
+        ("A", 20.0, 10e3, 5.0, "alone"),          # a second event 1 s later at the same frequency and elevation: a burst
+        ("A", 21.0, 10.5e3, 6.0, "track 2-7"),
+        ("A", 40.0, 10e3, 50.0, "alone"),         # alone and no burst, but 50 degrees above the horizontal
+        ("B", 5.0, 40e3, 0.0, "alone"),           # peak frequency outside the band
+        ("B", 9.0, 10e3, 2.0, "alone"),           # saturated recording: not in the list
+        ("B", 30.0, 10e3, np.nan, "slow train"),
+    ]
+    g = pd.DataFrame(rows, columns=["run", "t_event_s", "f_peak", "elev6", "group"])
+    g["snr_peak"], g["f_centroid"], g["q"], g["cyc10"] = 8.0, 10e3, 2.0, 2.0
+    saturated = np.array([0, 0, 0, 0, 0, 1, 0.0])
+    L = candidates.amadeus_list(g, saturated, Everything())
+    c = L[L.kind == "cluster"].set_index("t_event_s")
+    assert len(c) == 6 and 9.0 not in c.index
+    assert list(c.index[c.funnel30.astype(bool)]) == [10.0]
+    assert not c.burst_free[20.0] and c.burst_free[40.0] and not c.w30[40.0] and not c.band[5.0]
+    assert c.funnel10[10.0] and len(L[L.kind == "control_slow"]) == 0      # the slow-train event is already in as cluster
+    table = pd.DataFrame(dict(run=list("aaaaabbbccd")))
+    shard = candidates.assign_shards(table, 2, offset=10)
+    assert shard.groupby(table.run).nunique().max() == 1                   # a run is never split
+    assert sorted(shard.value_counts().tolist()) == [5, 6] and set(shard) == {10, 11}
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

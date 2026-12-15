@@ -1,0 +1,60 @@
+# Mismatch injections of Section 5.2.1 (fig:ch5-mismatch), 34 jobs. CPU only, about 10 to 25 min per job.
+# The thesis ran the list twice: with the network of the thesis and with the network after phase 1.
+#   condor_submit condor/mismatch.sub OUT=output/mismatch/phase2
+#   condor_submit condor/mismatch.sub OUT=output/mismatch/phase1 EXTRA="--checkpoint <phase 1 checkpoint>"
+# A test first: put only the line 'neutrino --template 0 --part 0' in the list below and add EXTRA="--max-rows 2".
+# Afterwards, on the login node:
+#   python pipeline/mismatch.py table --run output/mismatch/phase2 --phase1 output/mismatch/phase1 --out output/mismatch/mismatch_5ms.csv
+if ! defined EXTRA
+  EXTRA =
+endif
+if ! defined OUT
+  OUT = output/mismatch/phase2
+endif
+
+executable     = condor/python.sh
+arguments      = pipeline/mismatch.py $(args) --out $(OUT) $(EXTRA)
+getenv         = ACOUSTICS_*
+request_cpus   = 4
+request_memory = 10G
+request_disk   = 2G
+request_gpus   = 0
+log            = output/logs/mismatch_$(Process).log
+output         = output/logs/mismatch_$(Process).out
+error          = output/logs/mismatch_$(Process).err
+queue args from (
+bursts --seed 2026 --templates 12 --shard 0
+bursts --seed 2026 --templates 12 --shard 1
+bursts --seed 2027 --templates 24 --shard 0
+bursts --seed 2027 --templates 24 --shard 1
+neutrino --template 0 --part 0
+neutrino --template 0 --part 1
+neutrino --template 0 --part 2
+neutrino --template 0 --part 3
+neutrino --template 0 --part 4
+neutrino --template 0 --part 5
+neutrino --template 0 --part 6
+neutrino --template 0 --part 7
+neutrino --template 0 --part 8
+neutrino --template 0 --part 9
+neutrino --template 1 --part 0
+neutrino --template 1 --part 1
+neutrino --template 1 --part 2
+neutrino --template 1 --part 3
+neutrino --template 1 --part 4
+neutrino --template 1 --part 5
+neutrino --template 1 --part 6
+neutrino --template 1 --part 7
+neutrino --template 1 --part 8
+neutrino --template 1 --part 9
+neutrino --template 2 --part 0
+neutrino --template 2 --part 1
+neutrino --template 2 --part 2
+neutrino --template 2 --part 3
+neutrino --template 2 --part 4
+neutrino --template 2 --part 5
+neutrino --template 2 --part 6
+neutrino --template 2 --part 7
+neutrino --template 2 --part 8
+neutrino --template 2 --part 9
+)
