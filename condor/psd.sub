@@ -1,0 +1,38 @@
+# Noise spectra of Section 4.1 (pipeline/psd.py), one job per AMADEUS run or Pylos recording. CPU only.
+# The thesis ran these as condor/filter_diag_v4.sub (AMADEUS, 1 CPU, 32 GB; storey 22 in a second
+# pass) and condor/pylos_slices_105ms_2026-11-20/ (Pylos, two passes) in the original repository.
+#
+# AMADEUS, RUNS = text file with one run name per line:
+#   condor_submit condor/psd.sub MODE=amadeus RUNS=runs.txt
+#   condor_submit condor/psd.sub MODE=amadeus RUNS=runs.txt 'EXTRA=--sensors 13200-13205' OUT=output/psd_amadeus_st22
+#   then: python pipeline/psd.py amadeus-merge --parts output/psd_amadeus --out output/psd_amadeus_per_run.npz
+# Pylos, RUNS = text file with one WAV name per line (in ACOUSTICS_PYLOS_WAV):
+#   condor_submit condor/psd.sub MODE=pylos-filters RUNS=wavs.txt OUT=output/pylos_slices
+#   python pipeline/psd.py pylos-clean --parts output/pylos_slices --out output/pylos_clean.npz
+#   condor_submit condor/psd.sub MODE=pylos-spectra RUNS=wavs.txt OUT=output/pylos_spectra 'EXTRA=--clean output/pylos_clean.npz'
+#   python pipeline/psd.py pylos-merge --parts output/pylos_spectra --out output/pylos_spectra_per_segment.npz
+# A test first: a RUNS file with one line, and compare its output with the earlier run.
+if ! defined MODE
+  MODE = amadeus
+endif
+if ! defined RUNS
+  RUNS = runs.txt
+endif
+if ! defined EXTRA
+  EXTRA =
+endif
+if ! defined OUT
+  OUT = output/psd_amadeus
+endif
+
+executable     = condor/python.sh
+arguments      = pipeline/psd.py $(MODE) $(item) --out $(OUT) $(EXTRA)
+getenv         = ACOUSTICS_*
+request_cpus   = 1
+request_memory = 32G
+request_disk   = 2G
+request_gpus   = 0
+log            = output/logs/psd_$(MODE).log
+output         = output/logs/psd_$(MODE)_$(item).out
+error          = output/logs/psd_$(MODE)_$(item).err
+queue item from $(RUNS)

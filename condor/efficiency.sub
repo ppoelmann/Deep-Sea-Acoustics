@@ -1,0 +1,33 @@
+# Injections of Section 5.2 (Figure 5.8), one job per shard. CPU only.
+# The thesis used, per site, 12 shards of neutrino pulses and 16 shards of noise bursts:
+#   condor_submit condor/efficiency.sub SITE=amadeus SIGNAL=neutrino N=12
+#   condor_submit condor/efficiency.sub SITE=amadeus SIGNAL=bursts   N=16
+#   (and the same with SITE=pylos)
+# A test first: condor_submit condor/efficiency.sub N=1 EXTRA="--max-rows 20"
+if ! defined SITE
+  SITE = amadeus
+endif
+if ! defined SIGNAL
+  SIGNAL = neutrino
+endif
+if ! defined N
+  N = 12
+endif
+if ! defined EXTRA
+  EXTRA =
+endif
+if ! defined OUT
+  OUT = output/efficiency
+endif
+
+executable     = condor/python.sh
+arguments      = pipeline/efficiency.py $(SITE) $(SIGNAL) --shard $(Process) --out $(OUT) $(EXTRA)
+getenv         = ACOUSTICS_*
+request_cpus   = 4
+request_memory = 8G
+request_disk   = 2G
+request_gpus   = 0
+log            = output/logs/eff_$(SITE)_$(SIGNAL)_$(Process).log
+output         = output/logs/eff_$(SITE)_$(SIGNAL)_$(Process).out
+error          = output/logs/eff_$(SITE)_$(SIGNAL)_$(Process).err
+queue $(N)

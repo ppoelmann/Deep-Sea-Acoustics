@@ -1,0 +1,26 @@
+# Versions of the environment the thesis ran in (thesis-env, Dec 2026), pinned to the minor
+# release. pytest was not installed there (the tests also run as `python tests/test_core.py`),
+# so it is not pinned.
+name: thesis-code
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=1.26
+  - scipy=1.16
+  - pandas=3.0
+  - matplotlib=3.8
+  - scikit-learn=1.9        # StandardScaler of the DeepExtractor training
+  - joblib=1.5              # scaler.pkl
+  - soundfile=0.14          # Pylos WAV files
+  - uproot=5.7              # extraction of the AMADEUS ROOT files
+  - awkward=2.9
+  - cartopy=0.26            # Figure 3.14 only (downloads Natural Earth shapes on first use)
+  - shapely=2.2
+  - pytest
+  - pip
+  - pip:
+      - torch==2.5.1
+      # DeepExtractor (T. Dooney, MIT licence) at the commit used in the thesis
+      - deepextractor @ git+https://github.com/tomdooney95/deepextractor@40bdb1a2492947d9ad39baec48c6b04384ea93a7
+      - -e .

@@ -1,0 +1,28 @@
+# Catalogue scan of all AMADEUS runs on the six hydrophones of storey 6 (Stoomboot, HTCondor).
+# Submit one test job first (queue 1 with a short run list) and compare it with an earlier scan.
+# CPU only. The catalogue of the thesis was made with 10 GPU jobs (one L40S each);
+# on four CPU threads one window of 2 s takes about 15 s, so use many shards.
+if ! defined N_SHARDS
+  N_SHARDS = 200
+endif
+if ! defined RUNS
+  RUNS = runs.txt
+endif
+if ! defined SENSORS
+  SENSORS = 12880,12881,12882,12883,12884,12885
+endif
+if ! defined OUT
+  OUT = output/catalogue
+endif
+
+executable     = condor/python.sh
+arguments      = pipeline/scan_catalogue.py amadeus $(RUNS) --list --shard $(Process) --n-shards $(N_SHARDS) --sensors $(SENSORS) --out $(OUT)
+getenv         = ACOUSTICS_*
+request_cpus   = 4
+request_memory = 16G
+request_disk   = 4G
+request_gpus   = 0
+log            = output/logs/scan_$(Process).log
+output         = output/logs/scan_$(Process).out
+error          = output/logs/scan_$(Process).err
+queue $(N_SHARDS)

@@ -1,0 +1,24 @@
+# Cross-correlation per data block within and between storeys (Section 4.4, pipeline/interstorey.py). CPU only.
+# The thesis ran this as condor/interstorey_2026-11-13/ (shards of runs, 12 GB) and
+# condor/interstorey_nieuw_2026-11-14/ in the original repository.
+#   condor_submit condor/interstorey.sub RUNS=runs.txt
+#   then: python pipeline/interstorey.py table --parts output/interstorey --out output/interstorey_blocks.csv
+# A test first: a RUNS file with one line, and compare its output with the earlier run.
+if ! defined RUNS
+  RUNS = runs.txt
+endif
+if ! defined OUT
+  OUT = output/interstorey
+endif
+
+executable     = condor/python.sh
+arguments      = pipeline/interstorey.py run $(run) --out $(OUT)
+getenv         = ACOUSTICS_*
+request_cpus   = 1
+request_memory = 12G
+request_disk   = 1G
+request_gpus   = 0
+log            = output/logs/interstorey.log
+output         = output/logs/interstorey_$(run).out
+error          = output/logs/interstorey_$(run).err
+queue run from $(RUNS)
