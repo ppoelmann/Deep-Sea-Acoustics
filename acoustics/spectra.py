@@ -9,6 +9,7 @@ All levels in dB re 1 uPa^2/Hz, frequencies in kHz unless stated otherwise.
   absorption over the path from a surface of uniform dipole sources to a hydrophone at depth h.
 * :func:`noise_model` is the model of Section 4.1: a floor that does not depend on the wind plus
   Knudsen noise that grows with the wind and is reduced by the absorption.
+* :func:`crossover_wind` is the wind speed at which the two terms of that model are equal.
 """
 import numpy as np
 from scipy.optimize import least_squares
@@ -101,3 +102,15 @@ def fit_noise_model(f_khz, wind_kn, medians, h_km, start=(44, 2, 46, 2)):
     n5, _, w5, n = r.x
     crossover = 10 * 10 ** ((n5 - (w5 + 10 * np.log10(surface_absorption(np.array([5.0]), h_km)[0]))) / (10 * n))
     return r.x, float(np.sqrt(np.mean(d ** 2))), float(np.abs(d).max()), float(crossover)
+
+
+def crossover_wind(params, f_khz, h_km):
+    """Wind speed in kn at which the wind term of :func:`noise_model` equals the floor, per frequency.
+
+    Below it the floor is the larger term, above it the wind noise.
+    """
+    n5, a, w5, n = params
+    f = np.asarray(f_khz, dtype=float)
+    floor = n5 - 10 * a * np.log10(f / 5)
+    wind_at_10kn = w5 - 17 * np.log10(f / 5) + 10 * np.log10(surface_absorption(f, h_km))
+    return 10 * 10 ** ((floor - wind_at_10kn) / (10 * n))

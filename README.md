@@ -67,8 +67,8 @@ GPU). Submit one test job first and compare it with an earlier run.
 | median spectrum per sea state, both sites | `pipeline/psd_sea_state.py amadeus`, `pipeline/psd_sea_state.py pylos` | Figs. 4.1, 4.2 |
 | coherence of all hydrophone pairs per run | `pipeline/coherence.py pairs`, `condor/coherence.sub`; then `pipeline/coherence.py reduce` | Sec. 4.2-4.4, App. A |
 | coherence of the vertical pairs per data block | `pipeline/coherence.py blocks`, `condor/coherence.sub MODE=blocks` | Sec. 4.5, 4.6 |
-| two-term fits per block | `pipeline/two_terms.py blocks`, `bands`, `storeys` | Figs. 4.14-4.18 |
-| cross-correlation per block between storeys | `pipeline/interstorey.py run`, `condor/interstorey.sub`; then `pipeline/interstorey.py table` | Sec. 4.4, Figs. 4.11, 4.13, 4.15 |
+| two-term fits per block | `pipeline/two_terms.py blocks`, `bands`, `storeys` | Figs. 4.15-4.19 |
+| cross-correlation per block between storeys | `pipeline/interstorey.py run`, `condor/interstorey.sub`; then `pipeline/interstorey.py table` | Sec. 4.4, Figs. 4.12, 4.14, 4.16 |
 | noise segments of 2 s | `pipeline/noise_segments.py run`, `condor/noise_segments.sub`; then `merge`, `subset`; Pylos: `pipeline/noise_segments.py pylos` | Sec. 5.1, 5.2, Ch. 6 |
 | DeepExtractor training | `pipeline/train.py 1`, then `pipeline/train.py 2`, `condor/train.sub` (GPU) | Sec. 5.1, App. B |
 | transient catalogue | `pipeline/scan_catalogue.py`, `condor/scan_catalogue.sub` (one folder `h<sensor>` per hydrophone of storey 6; Pylos: one folder of shards) | Sec. 5.3 |

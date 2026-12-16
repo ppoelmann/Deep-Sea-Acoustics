@@ -1,4 +1,4 @@
-"""Figure 4.13 (fig:ch4-horizon-time): level of the plane wave and of all noise against the hour of the day and the month.
+"""Figure 4.14 (fig:ch4-horizon-time): level of the plane wave and of all noise against the hour of the day and the month.
 
 All data blocks at calm sea (sea states 0 to 2) with a cross-correlation peak
 between storeys 2 and 3 (15 m), December 2007 left out (loud transient sound in its blocks). Level of all

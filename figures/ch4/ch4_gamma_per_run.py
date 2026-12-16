@@ -1,4 +1,4 @@
-"""Figure 4.7 (fig:ch4-gamma-runs, fig:ch4-cohspectra): complex coherence of the vertical pairs per run, calm and rough sea.
+"""Figure 4.8 (fig:ch4-gamma-runs, fig:ch4-cohspectra): complex coherence of the vertical pairs per run, calm and rough sea.
 
 Real (top) and imaginary (bottom) part of the mean complex coherence of the eight vertical pairs of storeys
 2, 3 and 6 (upper hydrophone first), 0.1 to 10 kHz, at calm sea (sea states 0 to 2, left) and rough sea

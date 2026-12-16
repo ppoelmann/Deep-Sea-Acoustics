@@ -25,6 +25,7 @@ import numpy as np
 from scipy.signal import butter, sosfiltfilt, welch
 
 from acoustics import data
+from acoustics.spectra import DEPTH_KM
 
 # --- AMADEUS ---------------------------------------------------------------------------------
 NPERSEG = 2048
@@ -260,6 +261,28 @@ def storey_level_aligned(merged, lcm, run_num):
         if int(r) in row:
             out[i] = level[row[int(r)]]
     return out
+
+
+def knudsen_fit_sites(amadeus_path, pylos_path, fmin_khz=5, fmax_khz=25, lcm=1288):
+    """Input of the fit of :func:`acoustics.spectra.fit_noise_model` (Section 4.1) for both sites.
+
+    ANTARES: per run the level of storey ``lcm`` (:func:`storey_level`, output of ``amadeus-merge``) with the
+    wind and sea state of the run conditions. Pylos: the spectra per segment (``pylos-merge``) with the TNO
+    correction; wind and sea state of the segment, NaN and -1 for segments without a clean slice.
+    Returns {"ANTARES": (f_khz, levels, wind_kn, sea_state, depth_km), "Pylos": (...)}.
+    """
+    z = np.load(amadeus_path)
+    f = z["freqs"] / 1e3
+    sel = (f >= fmin_khz) & (f <= fmax_khz)
+    level = storey_level(z["psd_clean_median"], z["sensors"], lcm)[:, sel]
+    kn, ss = run_wind_sea_state(z["run_num"])
+    sp = np.load(pylos_path)
+    fp, Lp = pylos_band(sp, fmin_khz * 1e3, fmax_khz * 1e3)
+    ok = sp["n_clean"] > 0
+    vp = np.where(ok, sp["wind_kn"], np.nan)
+    ssp = np.where(ok, sp["sea_state"], -1)
+    return {"ANTARES": (f[sel], level, kn, ss, DEPTH_KM["amadeus"]),
+            "Pylos": (fp, Lp, vp, ssp, DEPTH_KM["pylos"])}
 
 
 def pylos_median_per_sea_state(spectra):

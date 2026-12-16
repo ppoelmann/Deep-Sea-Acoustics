@@ -1,4 +1,4 @@
-"""Figure 4.11 (fig:ch4-needles): elevation of the horizontal lobe at three distances, per data block.
+"""Figure 4.12 (fig:ch4-needles): elevation of the horizontal lobe at three distances, per data block.
 
 Blocks at calm sea (sea states 0 to 2) whose highest cross-correlation peak exceeds 0.05 on all three
 baselines. Per block the elevation of the highest peak (1.5 to 9 kHz): top within storey 2 (0.86 m), middle

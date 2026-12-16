@@ -1,4 +1,4 @@
-"""Cross-correlation per data block within and between storeys (Section 4.4, Figures 4.11, 4.13 and 4.15).
+"""Cross-correlation per data block within and between storeys (Section 4.4, Figures 4.12, 4.14 and 4.16).
 
 run     one run: per data block the whitened cross-correlation of the vertical baselines (0.86 m
         within a storey, 15 m and 125 m between storeys), the direction of the strongest source

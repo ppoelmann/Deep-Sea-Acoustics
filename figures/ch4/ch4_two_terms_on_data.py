@@ -1,4 +1,4 @@
-"""Figure 4.14 (fig:ch4-fit-data): the two-term model on the measured coherence of one data block at calm and one at rough sea.
+"""Figure 4.15 (fig:ch4-fit-data): the two-term model on the measured coherence of one data block at calm and one at rough sea.
 
 Top the real part, bottom the imaginary part of the mean complex coherence of the three vertical pairs of
 storey 6 in one data block (points every 122 Hz) with the model a_s * surface noise + a_h * plane wave and

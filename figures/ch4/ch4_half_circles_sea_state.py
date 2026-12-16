@@ -1,4 +1,4 @@
-"""Figure 4.17 (fig:ch4-half-circles): the two-term model drawn as directions, one half circle per sea state.
+"""Figure 4.18 (fig:ch4-half-circles): the two-term model drawn as directions, one half circle per sea state.
 
 Angle = elevation (0 horizontal, +90 straight above), radius = frequency in bands of 1.5 kHz from 1.5 to 9 kHz,
 colour = share of the noise in that band per degree of elevation (one scale for the seven sea states). Per sea

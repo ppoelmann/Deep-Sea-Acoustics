@@ -13,6 +13,24 @@ kept outside the repository, in the scratch directory `codeport/` of the porting
 (`/tmp/claude-11789/-project-antares-ppoelman/653766ee-8266-4464-83ed-d99ae8c02534/scratchpad/codeport/`);
 that directory can be wiped, the results are recorded here.
 
+## 2026-12-16 (evening): Chapter 4 to the build of 16 Dec, 22:39 (82 figures)
+
+New in the thesis since the build of 15:44: 4.6 fig:ch4-line-schematic, so the numbers from 4.6 on moved up by
+one (the coherence figure is now 4.7, the last figure of the chapter 4.19); the other chapters are unchanged.
+Every row of `docs/figures.md` checked against `report.aux` (82 labels, all equal). Test scripts and outputs in
+scratch `codeport/1216b/` (`harness.py`, `compare.py`, `pixels.py` of `codeport/1216/`).
+
+| Figure | Change | Check |
+|---|---|---|
+| 4.5 fig:ch4-pedestal-wind | ported: `ch4_crossover_wind_floor.py` (original `glitchlib/fig_omslag_wind_vloer_2026-12-16.py`), wind speed at which the wind term equals the floor per frequency, `acoustics.spectra.crossover_wind`. The fit inputs of 4.4 moved from the 4.4 script into `acoustics.psd.knudsen_fit_sites`, now used by both | 7 artists max rel. diff 0 against the original re-run; csv byte-identical to the thesis csv; pixels identical (0). 4.4 after the move: 31 artists max rel. diff 0 against the original dump of 16 Dec, pixels identical (0) |
+| 4.6 fig:ch4-line-schematic | new, schematic: `ch4_line_schematic.py` (original `glitchlib/fig_lijn_schema_2026-12-16.py`); positions from `data.HYDROPHONE_POSITIONS` instead of aTools, storey heights 180/195/305 m as constants | 75 artists max rel. diff 3.5e-16; pixels identical (0) after laying out once for a PDF: drawn PNG-first (as `style.save` does) the constrained layout shifts by about a pixel (max grey diff 157, 4.2 % of the pixels) |
+| 4.7 fig:ch4-coh-seastate, fig:ch4-coh-between | `ch4_coh_vs_frequency_seastate.py` now draws \|gamma\| (root per run of the clipped debiased \|gamma\|^2, median over the runs, y axis 0.01 to 1) as `glitchlib/fig_coh_mediaan_abs_2026-12-16.py`, and prints its band values; output `ch4_coh_abs_vs_frequency_seastate_median`. The \|gamma\|^2 version is no longer in the thesis and not kept | input `data/coherence_heranalyse_per_run_2026-11-24.npz`, key `klas` renamed `classes` (`adapt_coh_reduce.py`): 16 artists max rel. diff 0, 12 printed band lines identical, pixels identical (0) |
+
+Figure numbers in the docstrings of the Chapter 4 scripts, `pipeline/interstorey.py`, `pipeline/two_terms.py`
+and the README table moved up by one from 4.6 on; all numbered docstrings checked against `report.aux`.
+
+`python tests/test_core.py`: 33 tests pass (new: the crossover wind speed gives equal terms).
+
 ## 2026-12-16: figures changed in the thesis since 15 Dec; `docs/figures.md` to the build of 16 Dec
 
 The thesis build of 16 Dec (15:44) has 81 figures: new are 4.5 (fig:ch4-pedestal-wind), 5.3

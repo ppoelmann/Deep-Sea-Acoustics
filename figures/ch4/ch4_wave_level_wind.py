@@ -1,7 +1,7 @@
-"""Figure 4.12 (fig:ch4-horizon-wind): level of the plane wave of the horizontal lobe against wind speed at 3, 5, 7 and 9 kHz.
+"""Figure 4.13 (fig:ch4-horizon-wind): level of the plane wave of the horizontal lobe against wind speed at 3, 5, 7 and 9 kHz.
 
 Per run and frequency (band of 1 kHz): the share of the noise power that storeys 15 m apart have in common,
-|gamma| = sqrt(|gamma|^2) of the per-run coherence between storeys (class 15 m, the curves of Figure 4.6,
+|gamma| = sqrt(|gamma|^2) of the per-run coherence between storeys (class 15 m, the curves of Figure 4.7,
 at least 1e-8); the level of all noise, the spectrum of storey 6 (median over its six hydrophones of the
 median over the clean timeslices) averaged in power over the band; the level of the plane wave = level of
 all noise + 10 log10(share). Points: median over the runs per 3 kn of wind (kn_blocks, bins with at least 30

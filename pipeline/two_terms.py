@@ -1,4 +1,4 @@
-"""Two-term model of the coherence per data block (Sections 4.5 and 4.6, Figures 4.14 to 4.18).
+"""Two-term model of the coherence per data block (Sections 4.5 and 4.6, Figures 4.15 to 4.19).
 
 The model of a vertical pair is a_s * (surface-noise field of Cron and Sherman) + a_h * (plane wave at
 elevation theta_0), fitted between 1.5 and 9 kHz to the mean complex coherence of the vertical pairs of a

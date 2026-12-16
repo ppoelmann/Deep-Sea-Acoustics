@@ -23,24 +23,7 @@ import numpy as np
 
 from acoustics import psd, spectra, style
 
-STOREY6 = 1288
 MIN_COUNT = {"ANTARES": 15, "Pylos": 500}     # runs or segments per wind bin
-
-
-def site_data(amadeus_path, pylos_path):
-    """Per site: frequencies in kHz (5 to 25), spectra, wind speed in kn, sea state, depth in km."""
-    z = np.load(amadeus_path)
-    f = z["freqs"] / 1e3
-    sel = (f >= 5) & (f <= 25)
-    level = psd.storey_level(z["psd_clean_median"], z["sensors"], STOREY6)[:, sel]
-    kn, ss = psd.run_wind_sea_state(z["run_num"])
-    sp = np.load(pylos_path)
-    fp, Lp = psd.pylos_band(sp, 5000, 25000)
-    ok = sp["n_clean"] > 0
-    vp = np.where(ok, sp["wind_kn"], np.nan)
-    ssp = np.where(ok, sp["sea_state"], -1)
-    return {"ANTARES": (f[sel], level, kn, ss, spectra.DEPTH_KM["amadeus"]),
-            "Pylos": (fp, Lp, vp, ssp, spectra.DEPTH_KM["pylos"])}
 
 
 def main():
@@ -52,7 +35,7 @@ def main():
 
     style.setup()
     fig, axs = plt.subplots(1, 2, figsize=style.figsize("full", 0.46), sharey=True)
-    for ax, (site, (f, L, v, ss, h)) in zip(axs, site_data(a.amadeus, a.pylos).items()):
+    for ax, (site, (f, L, v, ss, h)) in zip(axs, psd.knudsen_fit_sites(a.amadeus, a.pylos).items()):
         V, M, n = spectra.median_per_wind(L, v, MIN_COUNT[site])
         p, rms, worst, crossover = spectra.fit_noise_model(f, V, M, h)
         print(f"{site}: {n} runs/segments in {len(V)} wind bins ({V[0]:.0f} to {V[-1]:.0f} kn): N5 {p[0]:.2f} dB, "

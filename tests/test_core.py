@@ -38,6 +38,18 @@ def test_noise_model_fit_recovers_parameters():
     assert rms < 1e-6
 
 
+def test_crossover_wind():
+    f = np.linspace(5, 25, 9)
+    p = (45.0, 1.5, 47.0, 2.3)
+    v0 = spectra.crossover_wind(p, f, 2.2)
+    for fk, v in zip(f, v0):                              # at v0 the two terms are equal: total = floor + 3 dB
+        total, floor = spectra.noise_model(p, [fk], [v], 2.2, parts=True)
+        assert np.isclose(total[0, 0] - floor[0], 10 * np.log10(2))
+    assert np.isclose(v0[0], spectra.fit_noise_model(f, np.arange(1, 30, 2.0),
+                                                     spectra.noise_model(p, f, np.arange(1, 30, 2.0), 2.2), 2.2)[3],
+                      rtol=1e-4)
+
+
 # --- directionality --------------------------------------------------------------------------
 
 def test_field_limits():
