@@ -1,6 +1,6 @@
-"""Figure 4.14 (fig:ch4-shares): the shares of the noise power against wind speed.
+"""Figure 4.15 (fig:ch4-shares): the shares of the noise power against wind speed.
 
-Per data block the two-term fit of storey 6 (Figure 4.13): surface noise a_s, plane wave a_h and the part
+Per data block the two-term fit of storey 6 (Figure 4.14): surface noise a_s, plane wave a_h and the part
 that is not shared, a_ns = 1 - a_s - a_h; and the height of the cross-correlation peak between storeys 2 and
 3 (15 m), which measures the share of the plane wave without a model. Points: median over the blocks per
 3 kn of wind (at least 50 fitted blocks; the peak where at least 30 blocks of the block table have it).

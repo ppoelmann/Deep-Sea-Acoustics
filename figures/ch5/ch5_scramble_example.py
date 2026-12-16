@@ -1,4 +1,4 @@
-"""Figure 5.7 (fig:ch5-scramble): one recorded AMADEUS noise segment and the same segment with
+"""Figure 5.8 (fig:ch5-scramble): one recorded AMADEUS noise segment and the same segment with
 random Fourier phases (the same amplitude spectrum, no transients).
 
 Per column the waveform in units of the rms of the recorded segment (band 1-70 kHz); the thesis

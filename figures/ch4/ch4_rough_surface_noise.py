@@ -1,4 +1,4 @@
-"""Figure 4.8 (fig:ch4-rough-models): the coherence at rough sea against the five model fields of Chapter 3.
+"""Figure 4.9 (fig:ch4-rough-models): the coherence at rough sea against the five model fields of Chapter 3.
 
 Left: real (top) and imaginary (bottom) part of the mean complex coherence of the eight vertical pairs at
 rough sea (sea states 4 to 6, runs with at least three vertical pairs): median over the runs, the band of the

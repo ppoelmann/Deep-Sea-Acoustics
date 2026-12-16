@@ -2,7 +2,7 @@
 
 Band-limited Gaussian noise under a Gaussian envelope, drawn as in the mismatch test
 (``acoustics.validation.mismatch_bursts``); the figure shows the first five of the twelve and
-nb11, the burst of Figure 5.5. No data, no network.
+nb11, the burst of Figure 5.6. No data, no network.
 
 Usage
     python figures/appendix/chB_noise_bursts.py

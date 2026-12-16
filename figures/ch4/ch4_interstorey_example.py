@@ -1,4 +1,4 @@
-"""Figure 4.9 (fig:ch4-interstorey-example): cross-correlation of three vertical baselines against elevation, one data block.
+"""Figure 4.10 (fig:ch4-interstorey-example): cross-correlation of three vertical baselines against elevation, one data block.
 
 Run Antares_035457, data block 1 (sea state 0). Whitened cross-correlation (coherence transformed to the lag
 domain, 1.5 to 9 kHz, Hann segments of 2^16 samples; :func:`acoustics.interstorey.xcorr`) of three baselines on
@@ -21,7 +21,7 @@ from acoustics import data, interstorey, style
 
 N = 2 ** 16
 BASELINES = [("0.86 m", 12880, 12881, 0.857, style.DATA), ("15 m", 15931, 12541, 15.0, "#c2410c"),
-             ("125 m", 15931, 12881, 125.0, "#e08a4f")]       # colours per distance as in Figure 4.5
+             ("125 m", 15931, 12881, 125.0, "#e08a4f")]       # colours per distance as in Figure 4.6
 
 
 def main():

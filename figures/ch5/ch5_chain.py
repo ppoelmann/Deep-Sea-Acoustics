@@ -1,4 +1,4 @@
-"""Figure 5.4 (fig:ch5-keten): from residual to detection, on one transient of the catalogue.
+"""Figure 5.5 (fig:ch5-keten): from residual to detection, on one transient of the catalogue.
 
 Four panels on one time axis: the recorded pressure, the background estimated by DeepExtractor,
 the residual (all band-limited to 1-70 kHz, one vertical scale), and the Teager-Kaiser envelope of

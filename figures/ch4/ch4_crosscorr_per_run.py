@@ -1,8 +1,8 @@
-"""Figure 4.7 (fig:ch4-crosscorr-model, fig:ch4-skymap): cross-correlation of the vertical pairs per run, calm and rough sea.
+"""Figure 4.8 (fig:ch4-crosscorr-model, fig:ch4-skymap): cross-correlation of the vertical pairs per run, calm and rough sea.
 
 The cross-correlation psi(tau) of the mean complex coherence of the eight vertical pairs (Eq. ch3-crosscorr,
 Hann window from 1.5 to 9 kHz; positive delay = sound from above) against the delay in units of d/c, at calm
-sea (sea states 0 to 2, left) and rough sea (4 to 6, right). Thin lines: the runs of Figure 4.6; dark line:
+sea (sea states 0 to 2, left) and rough sea (4 to 6, right). Thin lines: the runs of Figure 4.7; dark line:
 median over all runs of the column. Dotted: the largest possible delays, straight below (-1) and above (+1).
 
 Input: ``pipeline/coherence.py reduce`` (keys G8, n8, ss, f2).
@@ -25,13 +25,13 @@ GROUPS = {"calm": (0, 1, 2), "rough": (4, 5, 6)}
 
 
 def groups(z):
-    """Runs per column: at least three vertical pairs and the sea states of the column (as Figure 4.6)."""
+    """Runs per column: at least three vertical pairs and the sea states of the column (as Figure 4.7)."""
     ok = z["n8"] >= 3
     return {g: ok & np.isin(z["ss"], s) for g, s in GROUPS.items()}
 
 
 def thin_selection(n):
-    """Indices of the single runs drawn (as Figure 4.6)."""
+    """Indices of the single runs drawn (as Figure 4.7)."""
     return np.linspace(0, n - 1, min(N_THIN, n)).astype(int)
 
 

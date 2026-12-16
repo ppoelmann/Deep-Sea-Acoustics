@@ -1,10 +1,10 @@
-"""Figure 4.15 (fig:ch4-lobe-or-wave): part of the coherence not described by a plane wave or by a horizontal lobe, against wind.
+"""Figure 4.16 (fig:ch4-lobe-or-wave): part of the coherence not described by a plane wave or by a horizontal lobe, against wind.
 
 Per data block of storey 6 (mean of its three vertical pairs, 1.5 to 9 kHz) two fits, each with the
 surface-noise field: a plane wave at elevation -10 to +45 deg, and the asymmetric horizontal lobe from 0 to
 theta_A with theta_A from 1 to 45 deg (both in steps of 0.5 deg); least squares on Re and Im with
 non-negative shares, best angle per block. Not described = sum |measured - model|^2 / sum |measured|^2 (as in
-Figure 4.8). Points: median over the blocks per 3 kn of wind (at least 50 blocks).
+Figure 4.9). Points: median over the blocks per 3 kn of wind (at least 50 blocks).
 
 Input: ``pipeline/two_terms.py blocks`` (blocks and wind speed) and ``pipeline/coherence.py blocks`` (st6/).
 

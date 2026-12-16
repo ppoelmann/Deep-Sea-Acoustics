@@ -1,4 +1,4 @@
-"""Figure 5.15 (fig:ch5-trein-voorbeeld): one click train at AMADEUS, recorded pressure (top,
+"""Figure 5.18 (fig:ch5-trein-voorbeeld): one click train at AMADEUS, recorded pressure (top,
 1-70 kHz) and its spectrogram (bottom; Hann 1024, 75 % overlap, colour range the 1st to 99.9th
 percentile of the levels between 1 and 70 kHz), from 0.25 s before the first to 0.25 s after the
 last click.

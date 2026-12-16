@@ -1,4 +1,4 @@
-# Injections of Section 5.2 (Figure 5.8), one job per shard. CPU only.
+# Injections of Section 5.2 (Figure 5.9), one job per shard. CPU only.
 # The thesis used, per site, 12 shards of neutrino pulses and 16 shards of noise bursts:
 #   condor_submit condor/efficiency.sub SITE=amadeus SIGNAL=neutrino N=12
 #   condor_submit condor/efficiency.sub SITE=amadeus SIGNAL=bursts   N=16

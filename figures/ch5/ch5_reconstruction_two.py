@@ -1,4 +1,4 @@
-"""Figure 5.5 (fig:ch5-reconstructie): DeepExtractor on two injections in recorded AMADEUS noise.
+"""Figure 5.6 (fig:ch5-reconstructie): DeepExtractor on two injections in recorded AMADEUS noise.
 
 Left a neutrino pulse (ACoRNE template ``on_axis``), right a noise burst the network has never
 seen (of the twelve bursts of the mismatch test, the one closest to four cycles, below 40 kHz

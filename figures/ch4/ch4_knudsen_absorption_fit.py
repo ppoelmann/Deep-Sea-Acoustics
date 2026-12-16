@@ -68,7 +68,11 @@ def main():
             ax.plot(f, model[s], color=style.SEA_STATE_COLOUR[s], lw=0.8, ls="--")
         style.psd_axes(ax, fmin=5, fmax=25, ymin=25, ymax=65, ylabel=(ax is axs[0]))
         print(f"{site} median wind per sea state [kn]:", np.round(v_med, 1))
-    axs[1].legend(ncol=2, loc="upper right")
+    # legend: SS0 to SS2 in the left column, SS3 to SS6 in the right one (an empty entry as the fourth)
+    h, lab = axs[1].get_legend_handles_labels()
+    h.insert(3, plt.Line2D([], [], alpha=0))
+    lab.insert(3, "")
+    axs[1].legend(h, lab, ncol=2, loc="upper right")
     fig.set_layout_engine("tight")
     print("->", style.save(fig, "ch4/ch4_knudsen_absorption_fit"))
 

@@ -1,4 +1,4 @@
-"""Figure 4.17 (fig:ch4-inverted-line12): coherence of the inverted storey 22 against the upright storeys 23 and 6.
+"""Figure 4.18 (fig:ch4-inverted-line12): coherence of the inverted storey 22 against the upright storeys 23 and 6.
 
 Median over the data blocks of the real (top) and imaginary (bottom) part of the mean complex coherence of
 the vertical pairs (upper hydrophone first) of storey 22 (Line 12, hydrophones pointing down), storey 23

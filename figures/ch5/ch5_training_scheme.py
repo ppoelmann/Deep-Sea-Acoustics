@@ -1,4 +1,4 @@
-"""Figure 5.3 (fig:ch5-training): the steps that make one training example of DeepExtractor.
+"""Figure 5.4 (fig:ch5-training): the steps that make one training example of DeepExtractor.
 
 Noise (phase 1: simulated Gaussian noise; phase 2: recorded noise of all sea states) is whitened,
 cut into pieces of 64 ms and receives simulated transients; the short-time Fourier transform of

@@ -1,4 +1,4 @@
-"""Figure 4.5 (fig:ch4-coh-seastate, fig:ch4-coh-between): coherence against frequency per distance, calm and rough sea.
+"""Figure 4.6 (fig:ch4-coh-seastate, fig:ch4-coh-between): coherence against frequency per distance, calm and rough sea.
 
 |gamma|^2 of the six classes of pairs (within a storey: vertical, horizontal, diagonal; between storeys:
 15, 110 and 125 m), per frequency the median over the runs at calm sea (sea states 0 to 2, left) and rough
@@ -19,7 +19,7 @@ import numpy as np
 
 from acoustics import style
 
-COLOURS = ["#08306b", "#2171b5", "#6baed6", "#c2410c", "#f0b98d", "#e08a4f"]   # 15 m and 125 m as in Figs. 4.9, 4.10
+COLOURS = ["#08306b", "#2171b5", "#6baed6", "#c2410c", "#f0b98d", "#e08a4f"]   # 15 m and 125 m as in Figs. 4.10, 4.11
 GROUPS = {"calm": (0, 1, 2), "rough": (4, 5, 6)}
 
 

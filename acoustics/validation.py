@@ -4,7 +4,7 @@ The mismatch test injects, besides neutrino pulses, twelve noise bursts (band-li
 noise under a Gaussian envelope, :func:`acoustics.injections.noise_burst`) that the network has
 never seen. They are drawn with seed 2026: centre frequency 5 to 45 kHz, envelope sigma 0.02 to
 0.5 ms and bandwidth 3 to 50 kHz, all log-uniform; a burst is kept when its clean Q and number
-of cycles are finite and Q > 0. Figures 5.5 and B.3 show some of them.
+of cycles are finite and Q > 0. Figures 5.6 and B.3 show some of them.
 """
 import numpy as np
 

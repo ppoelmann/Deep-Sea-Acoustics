@@ -13,6 +13,37 @@ kept outside the repository, in the scratch directory `codeport/` of the porting
 (`/tmp/claude-11789/-project-antares-ppoelman/653766ee-8266-4464-83ed-d99ae8c02534/scratchpad/codeport/`);
 that directory can be wiped, the results are recorded here.
 
+## 2026-12-16: figures changed in the thesis since 15 Dec; `docs/figures.md` to the build of 16 Dec
+
+The thesis build of 16 Dec (15:44) has 81 figures: new are 4.5 (fig:ch4-pedestal-wind), 5.3
+(fig:ch5-unet-page) and A.7 (fig:appA-floorplan), so the numbers from 4.5 and from 5.3 on moved up by one.
+Test scripts and outputs in scratch `codeport/1216/` (`harness.py` runs an original script with every write
+redirected into scratch and dumps all plotted arrays; `compare.py`; `pixels.py` at 80 dpi).
+
+| Figure | Change | Check |
+|---|---|---|
+| 4.2 fig:ch4-absorption | now all sea states with the Knudsen spectra minus the absorption dashed and no instrument noise (`fig_psd_twee_sites_knudsen.py`, `ABSORPTIE=1 EIGENRUIS=0`, thesis 15 Dec 17:12). Ported as `ch4_psd_two_sites.py --absorption`; the one-sea-state script `ch4_absorption_one_sea_state.py` is removed (its figure is no longer in the thesis) | 31 artists (28 lines) max rel. diff 0 against the original; pixels identical (0) to the thesis PDF; 4.1 without the option still pixel-identical |
+| 4.4 fig:ch4-knudsen-abs | legend SS0-2 left column, SS3-6 right (empty fourth entry), as `fit_knudsen_absorptie.py` of 15 Dec | 31 artists max rel. diff 0 against the original re-run; fit parameters as before; pixels identical (0). Pylos input: the stored 105 ms spectra written in the `pylos-merge` format by a scratch adapter (`adapt_pylos_merge.py`, sea state and wind from `acoustics.data`) |
+| 4.5 fig:ch4-pedestal-wind | new, still under revision: not ported. Candidates `glitchlib/fig_omslag_wind_vloer_2026-12-16.py` (in the thesis) and `fig_termen_tegen_wind_3freq_2026-12-16.py` | none |
+| 5.3 fig:ch5-unet-page | `ch5_unet_feature_maps.py` already followed version E (`fig_unet_schema_2026-12-15_versieE.py`) | maps recomputed on CPU: all 16 arrays identical (0) to `featuremaps_meer_pulsen_v4.npz`; pixels identical (0) |
+| A.7 fig:appA-floorplan, Table A.1 | `chA_floorplan_emitters.py` already drew the bare version of `fig_floorplan_emitters_kaal_2026-12-15.py` | csv byte-identical (shipped table and `--geometry`); pixels identical (0); Table A.1 equals the csv rounded |
+
+The scripts of commit 62b3e62 (15 Dec) had no verification in the docs; checked now on the original
+outputs, all against the thesis files: 5.7 (`pipeline/mismatch.py table` on the stored original runs:
+911 rows, 8 columns identical to `ch5_mismatch_5ms.csv`; figure pixels 0), 6.1 (port catalogue tables and the
+original injection parts: pixels 0), 6.2 (`pipeline/candidates.py join` on the 60 original shards identical
+to `h6_nacht_alles_2026-12-10.csv`, 13,821 rows; `run` on 7 events within 8e-8 of the shard rows, snippets
+1.2e-7; figure pixels 0), A.4 and A.5 (PNG identical, 0 level difference; A.5 on the v4 scan
+`features_v4_p2otf_h12880` and `efficiency_proxy_p2otf_parts`). `pipeline/mismatch.py` exists since the first
+commit; the old "not a pipeline step" in `docs/figures.md` was stale.
+
+Figure numbers in the docstrings of the figure scripts were set from the labels in `report.aux`
+(19 scripts), and the cross-references in docstrings, `pipeline/interstorey.py`, `pipeline/two_terms.py`,
+`acoustics/validation.py`, `condor/efficiency.sub` and the README table were moved to the new numbers.
+Section numbers in docstrings were not checked.
+
+`python tests/test_core.py`: 32 tests pass.
+
 ## 2026-12-15: catalogue layer of Chapter 5 (tables, live time, directions, click trains, groups)
 
 ### What was ported

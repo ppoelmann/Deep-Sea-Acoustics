@@ -1,6 +1,6 @@
 """Figure B.4 (fig:appB-snr): the peak SNR and the DE SNR on one injection.
 
-The injection of the left column of Figure 5.5 (ACoRNE ``on_axis`` pulse, seed 11, a segment of
+The injection of the left column of Figure 5.6 (ACoRNE ``on_axis`` pulse, seed 11, a segment of
 the AMADEUS noise pool) at peak SNR 6. Left, the peak SNR: the injected pulse, its Teager-Kaiser
 envelope A_g(t) and the rms sigma_n of the 2 s noise segment. Right, the DE SNR: the residual,
 its envelope A(t) and the running rms sigma_b(t) of the estimated background. All band-limited

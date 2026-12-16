@@ -1,4 +1,4 @@
-"""Figure 5.8 (fig:ch5-terugvinden): share of the injected pulses that is found, against the peak SNR.
+"""Figure 5.9 (fig:ch5-terugvinden): share of the injected pulses that is found, against the peak SNR.
 
 Four sets of ``pipeline/efficiency.py``: far-field neutrino pulses (r >= 300 m, less than 5 degrees
 out of the plane of the pancake) and noise bursts with an envelope sigma above 2 ms, each in
