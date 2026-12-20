@@ -1,7 +1,7 @@
 # Versions of the environment the thesis ran in (thesis-env, Dec 2026), pinned to the minor
 # release. pytest was not installed there (the tests also run as `python tests/test_core.py`),
 # so it is not pinned.
-name: thesis-code
+name: deep-sea-acoustics
 channels:
   - conda-forge
 dependencies:

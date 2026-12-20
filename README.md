@@ -46,7 +46,7 @@ Small tables with the wind, the sea state and the calibration. The folder `data/
 ## Installation
 ```bash
 mamba env create -f environment.yml
-mamba activate thesis-code
+mamba activate deep-sea-acoustics
 pip install -e .
 python tests/test_core.py      # optional check, needs no data
 ```
