@@ -53,7 +53,7 @@ python tests/test_core.py      # optional check, needs no data
 
 Not in this repository:
 - **Recordings.** They belong to the ANTARES and KM3NeT collaborations.
-- **Trained network.** The notebooks expect `best_model.pt` and `scaler.pkl` in `models/amadeus_short_phase2`.
+- **Trained network.** Download `best_model.pt` and `scaler.pkl` from the [release](https://github.com/ppoelmann/Deep-Sea-Acoustics/releases/tag/v1.0) and put them in the folder `models/amadeus_short_phase2`.
 - **Neutrino pulses.** The ACoRNE templates are in [Telescope_studies](https://github.com/ejbuis/Telescope_studies), folder `template_banks`.
 
 The places of these files can be set with environment variables, listed at the top of `acoustics/data.py`.
