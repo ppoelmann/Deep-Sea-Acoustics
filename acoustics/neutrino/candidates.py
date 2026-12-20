@@ -1,4 +1,4 @@
-"""Search of the catalogues for the transients that look most like a neutrino pulse (Section 6.1, fig:ch6-kandidaten).
+"""Search of the catalogues for the transients that look most like a neutrino pulse (Section 6.1).
 
 For every event the band-limited residual of DeepExtractor around its peak is correlated with
 simulated far-field neutrino pulses (JASPER, r >= 300 m, less than 2 degrees out of the plane of the

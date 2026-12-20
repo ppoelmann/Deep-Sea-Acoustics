@@ -1,4 +1,4 @@
-"""Search for the transients closest to a simulated neutrino pulse (Section 6.1, fig:ch6-kandidaten).
+"""Search for the transients closest to a simulated neutrino pulse (Section 6.1).
 
 See :mod:`acoustics.neutrino.candidates` for the measures and the events.
 

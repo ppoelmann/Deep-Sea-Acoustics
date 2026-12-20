@@ -8,7 +8,7 @@ The wind comes from the ERA5 reanalysis, at the grid point closest to each site.
 
 | File | Content |
 |---|---|
-| `run_wind.csv`, `run_wind_aanvulling.csv`, `run_wind_meta.csv` | Wind speed and sea state of every AMADEUS run. The three files hold different runs and are read together as one table. |
+| `run_wind.csv`, `run_wind_supplement.csv`, `run_wind_meta.csv` | Wind speed and sea state of every AMADEUS run. The three files hold different runs and are read together as one table. |
 | `amadeus_site_wind.csv` | Wind speed and sea state at AMADEUS for every hour. Used to give every event of the catalogue a sea state. |
 | `pylos_wind_era5.csv` | Wind speed and sea state at Pylos for every hour of the recordings. |
 
@@ -19,7 +19,7 @@ Columns that end in `capcepet` hold the wind at Cap Cépet on the coast, for com
 | File | Content |
 |---|---|
 | `hti_calibration_mean.csv` | Mean measured sensitivity of the HTI hydrophones of AMADEUS per frequency. Used to convert the spectra to pressure. |
-| `pylos_kalibratie_tno2017.csv` | Response of the Pylos recorder compared with a reference, measured by TNO in 2017. Used to correct the spectra of Pylos. |
+| `pylos_calibration_tno2017.csv` | Response of the Pylos recorder compared with a reference, measured by TNO in 2017. Used to correct the spectra of Pylos. |
 
 ## Runs and recordings
 

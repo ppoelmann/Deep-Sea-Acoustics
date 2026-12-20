@@ -13,7 +13,7 @@ Pylos
     pylos   1613 segments at random start times (seed 20261202) from the recordings in
             ACOUSTICS_PYLOS_WAV without those listed in data/pylos_left_out_recordings.txt:
             <out>.npy (float32, WAV units, mean removed) and <out>_index.csv (recording, start
-            sample, rms). This is real_pylos_backgrounds_willekeurig1613.npy of the thesis.
+            sample, rms).
 
 Usage
     python pipeline/noise_segments.py run Antares_035457 --out output/backgrounds_parts

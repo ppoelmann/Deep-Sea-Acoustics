@@ -300,8 +300,7 @@ def rate_table(cat, B, snr_min=5.0, n_boot=1000, seed=1):
 def random_phase_reference(folder, edge_rule=True):
     """(DE SNR of every event, live time in s) of the random-phase reference of a site: recorded
     noise segments of 2 s with random Fourier phases, scanned like the data (the calibration run that
-    made them, ``kalibreer_site.py --hits --scramble`` / ``kalibreer_kruis_2026-12-07.py`` of the
-    research repository, is not a step of this repository). ``folder`` holds part_*.csv (events: seg,
+    made them is not a step of this repository). ``folder`` holds part_*.csv (events: seg,
     t_s, snr_peak, f_peak) and seg_*.csv (segments: seg, d; a segment with d NaN was not scanned).
     The catalogue rules are applied: edge rule (the strips it removes do not count as live time, since
     a segment has no neighbouring window), doubles within 2 ms, f_peak defined."""

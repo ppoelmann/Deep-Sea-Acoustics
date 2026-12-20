@@ -305,14 +305,14 @@ def pylos_response_correction(f):
 
     Smoothed curve; subtract it from a PSD in dB that used the nominal values.
     """
-    c = np.loadtxt(os.path.join(DATA_DIR, "pylos_kalibratie_tno2017.csv"), delimiter=",", skiprows=1)
+    c = np.loadtxt(os.path.join(DATA_DIR, "pylos_calibration_tno2017.csv"), delimiter=",", skiprows=1)
     return np.interp(f, c[:, 0], c[:, 2])
 
 
 # ---------------------------------------------------------------------------------------------
 # Run conditions (ERA5)
 # ---------------------------------------------------------------------------------------------
-CONDITION_FILES = ("run_wind", "run_wind_aanvulling", "run_wind_meta")
+CONDITION_FILES = ("run_wind", "run_wind_supplement", "run_wind_meta")
 CONDITION_COLUMNS = ["run_num", "utc_start", "span_s", "n_blocks", "net_s", "kn_start", "kn_blocks",
                      "kn_span", "kn_start_capcepet", "ss_start", "ss_blocks", "ss_span", "ss_start_capcepet"]
 
