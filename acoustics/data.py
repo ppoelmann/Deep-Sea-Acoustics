@@ -417,7 +417,7 @@ def acorne_templates():
     """The 11 ACoRNE templates of the matched filter: the ten of the large bank plus the
     geometrical optimum of the simple bank (Section 6.2)."""
     import glob
-    from acoustics import neutrino
+    from acoustics.neutrino import neutrino
     paths = sorted(glob.glob(os.path.join(ACORNE_DIR, "template_bank_large_ACORNE_atten", "*.bin")))
     paths.append(os.path.join(ACORNE_DIR, "template_bank_simple_ACORNE_atten", "geometrical_optimum.bin"))
     return neutrino.load_templates(paths)

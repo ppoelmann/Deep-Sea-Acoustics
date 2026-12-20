@@ -3,10 +3,16 @@
 These tests need no recordings and no trained network. Run with ``pytest tests`` or with
 ``python tests/test_core.py``.
 """
+import importlib.util
+import os
+import re
+
 import numpy as np
 
-from acoustics import (backgrounds, catalogue, data, directionality, events, extract, injections, interstorey, neutrino,
-                       psd, spectra, training)
+from acoustics import data, extract
+from acoustics.ambient import directionality, interstorey, psd, spectra
+from acoustics.transients import backgrounds, catalogue, events, injections, training
+from acoustics.neutrino import neutrino
 
 RNG = np.random.default_rng(0)
 
@@ -36,6 +42,21 @@ def test_noise_model_fit_recovers_parameters():
     p, rms, worst, _ = spectra.fit_noise_model(f, wind, levels, 2.2)
     assert np.allclose(p, true, atol=1e-4)
     assert rms < 1e-6
+
+
+def test_bootstrap_draws_stay_in_step():
+    """Skipping a data set in the bootstrap advances the generator by exactly the draws of that data set."""
+    f = np.linspace(2, 30, 29)
+    wind = np.repeat([4.0, 8.0, 12.0], 20)
+    levels = spectra.noise_model((45.0, 1.5, 50.0, 1.7), f, wind, 2.0) + RNG.normal(0, 1, (60, 29))
+    centres = np.array([4.0, 8.0, 12.0])
+    one, two = np.random.default_rng(5), np.random.default_rng(5)
+    spectra.bootstrap_noise_model(f, levels, wind, centres, 2.0, 3, one, fit=False)
+    assert spectra.bootstrap_noise_model(f, levels, wind, centres, 2.0, 3, two, advance_only=True) == (None, None)
+    params, spread = spectra.bootstrap_noise_model(f, levels, wind, centres, 2.0, 4, one)
+    params2, spread2 = spectra.bootstrap_noise_model(f, levels, wind, centres, 2.0, 4, two)
+    assert np.array_equal(params, params2) and np.array_equal(spread, spread2)
+    assert params.shape == (4, 4) and spread.shape == (3, 29) and np.all(spread < 1.0)
 
 
 def test_crossover_wind():
@@ -176,7 +197,7 @@ def test_item_time_wraps_to_previous_rts():
 # --- injections ------------------------------------------------------------------------------
 
 def test_inject_peak_snr_scales_to_the_teager_peak():
-    from acoustics import deepextractor as de
+    from acoustics.transients import separation as de
     noise = RNG.standard_normal(288000)
     t = np.arange(400) / injections.FS
     pulse = np.sin(2 * np.pi * 20e3 * t) * np.exp(-((t - t.mean()) / 2e-4) ** 2)
@@ -333,7 +354,7 @@ def test_neutrino_elevations_lie_near_the_horizon():
 
 
 def test_click_train_chains_and_tracks():
-    from acoustics import groups
+    from acoustics.transients import groups
     # a regular train of 12 clicks at 0.1 s, then a jump in rhythm, then 5 clicks (too few for a train)
     t = np.r_[np.arange(12) * 0.1, 3.0 + np.arange(5) * 0.4]
     ch = groups.chains(t)
@@ -348,7 +369,7 @@ def test_click_train_chains_and_tracks():
 # --- mismatch and candidate search (Sections 5.2.1 and 6.1) ----------------------------------
 
 def test_noise_weighted_mismatch():
-    from acoustics import validation
+    from acoustics.transients import validation
     rng = np.random.default_rng(3)
     fs, n = 144000.0, 720
     t = (np.arange(n) - n / 2) / fs
@@ -367,7 +388,7 @@ def test_noise_weighted_mismatch():
 
 
 def test_candidate_similarity_finds_template_sign_and_shift():
-    from acoustics import candidates
+    from acoustics.neutrino import candidates
     rng = np.random.default_rng(4)
     H, hc = candidates.HALF_FULL, candidates.HALF_CORE
     t = (np.arange(2 * H) - H) / candidates.FS
@@ -388,7 +409,7 @@ def test_candidate_similarity_finds_template_sign_and_shift():
 
 def test_candidate_list_funnel_and_shards():
     import pandas as pd
-    from acoustics import candidates
+    from acoustics.neutrino import candidates
 
     class Everything:
         def contains(self, q, cycles):
@@ -416,6 +437,9 @@ def test_candidate_list_funnel_and_shards():
     shard = candidates.assign_shards(table, 2, offset=10)
     assert shard.groupby(table.run).nunique().max() == 1                   # a run is never split
     assert sorted(shard.value_counts().tolist()) == [5, 6] and set(shard) == {10, 11}
+
+
+# --- figure scripts --------------------------------------------------------------------------
 
 
 if __name__ == "__main__":

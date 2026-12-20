@@ -1,4 +1,4 @@
-"""Coherence between the AMADEUS hydrophones (Sections 4.2 to 4.6, Appendix A).
+"""Coherence between the AMADEUS hydrophones (Sections 4.2 to 4.5).
 
 pairs    one run: the complex coherence gamma = S12 / sqrt(S11 S22) of every pair of the 17
          hydrophones of storeys 2, 3 and 6 (136 pairs, within and between storeys) at windows of
@@ -7,7 +7,7 @@ pairs    one run: the complex coherence gamma = S12 / sqrt(S11 S22) of every pai
          auto spectra are summed over the run before the ratio is taken.
          Output <out>/<run>.json (geometry, number of segments L, band means) and <run>.npz.
 blocks   one run: the same estimator for the vertical pairs of storeys 6, 2, 22 and 23, summed
-         per data block (recording of about 9 s) instead of per run (Sections 4.5 and 4.6).
+         per data block (recording of about 9 s) instead of per run (Sections 4.2.3 and 4.5).
          Output <out>/st<N>/<run>.npz per storey that is in the run.
 reduce   all runs of `pairs` into one file (login node): per run the mean complex coherence of
          the vertical pairs (G6: storey 6, G8: all eight) and |gamma|^2 per class of pairs (GW
@@ -28,7 +28,8 @@ import time
 
 import numpy as np
 
-from acoustics import data, directionality as dr
+from acoustics import data
+from acoustics.ambient import directionality as dr
 
 
 def save_npz(path, compressed=True, **arrays):

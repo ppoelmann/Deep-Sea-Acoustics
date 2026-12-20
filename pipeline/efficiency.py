@@ -27,7 +27,8 @@ import time
 import numpy as np
 import pandas as pd
 
-from acoustics import data, deepextractor as de, events, injections
+from acoustics import data
+from acoustics.transients import separation as de, events, injections
 
 TOLERANCE_S = 5e-3
 SETS = {

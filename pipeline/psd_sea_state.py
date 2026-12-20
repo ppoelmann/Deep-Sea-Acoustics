@@ -1,4 +1,4 @@
-"""Median noise spectrum per sea state at both sites (Section 4.1, Figures 4.1 and 4.2).
+"""Median noise spectrum per sea state at both sites (Section 4.1, Figure 4.1).
 
 Runs on the login node in seconds, after ``pipeline/psd.py``:
     amadeus     storey 6 of IL07: per run the median over the six hydrophones of the median PSD of
@@ -21,7 +21,7 @@ import os
 
 import numpy as np
 
-from acoustics import psd
+from acoustics.ambient import psd
 
 STOREY6 = 1288
 BAND_KHZ = (3.0, 25.0)

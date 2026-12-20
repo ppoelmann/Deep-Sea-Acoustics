@@ -1,4 +1,4 @@
-"""From the scan rows to the catalogue tables of Chapter 5 (see acoustics/catalogue.py for the rules).
+"""From the scan rows to the catalogue tables of Chapter 5 (see acoustics/transients/catalogue.py for the rules).
 
 Modes
     amadeus     the catalogue of hydrophone 12880, the tables of 12881 to 12885 (windows with a
@@ -6,8 +6,8 @@ Modes
                 state of every scanned piece of 8 s)
     directions  the direction of every event of 12880 from the six hydrophones of storey 6
     groups      the click trains of AMADEUS (direction and rhythm, six hydrophones) and the group of
-                every event above DE SNR 5 (acoustics/groups.py); needs the tone table --tones
-                (data/amadeus_tones.csv.gz, see docs/PORTING_NOTES.md: the tone measurement is not ported)
+                every event above DE SNR 5 (acoustics/transients/groups.py); needs the tone table --tones
+                (data/amadeus_tones.csv.gz; the tone measurement itself is not in this repository)
     pylos       the catalogue of the full Pylos deployment and the table of its shards of 30 min
 
 Usage
@@ -22,7 +22,7 @@ Output in --out (an existing file is not overwritten):
     amadeus_12880.pkl, amadeus_1288{1..5}.pkl, amadeus_runs.csv, amadeus_blocks.pkl,
     amadeus_directions.pkl, amadeus_groups.pkl, amadeus_trains.csv, pylos.pkl, pylos_shards.csv
 Memory: the Pylos catalogue of 551 h holds about 19 million rows (about 4 GB); run it on a worker
-node (condor/python.sh) rather than on a login node. The AMADEUS steps need about 2 GB.
+node rather than on a login node. The AMADEUS steps need about 2 GB.
 """
 import argparse
 import os
@@ -30,7 +30,7 @@ import time
 
 import pandas as pd
 
-from acoustics import catalogue, groups
+from acoustics.transients import catalogue, groups
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 

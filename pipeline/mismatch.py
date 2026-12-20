@@ -1,7 +1,7 @@
 """Mismatch between the residual of DeepExtractor and an injected waveform (Section 5.2.1, fig:ch5-mismatch).
 
 Neutrino pulses (the three ACoRNE templates mid_field_in_pancake, near_field_in_pancake and
-on_axis) and noise bursts that the network has never seen (:func:`acoustics.validation.mismatch_bursts`)
+on_axis) and noise bursts that the network has never seen (:func:`acoustics.transients.validation.mismatch_bursts`)
 are added at a random peak SNR to a random segment of the AMADEUS injection noise and separated by
 the network. Of every injection the band-limited input, residual and injected waveform within 20 ms
 of the injected peak are kept (``run``), so that the mismatch can be evaluated afterwards in any
@@ -12,13 +12,13 @@ Steps
               (seed 900 + 10 * template + part). The thesis used parts 0 to 9 of templates 0 to 2.
     bursts    one job: 10 injections of every second burst, peak SNR uniform 2 to 45.
               The thesis used 12 bursts of seed 2026 and 24 bursts of seed 2027, shards 0 and 1.
-    table     the noise-weighted mismatch (:func:`acoustics.validation.noise_weighted_mismatch`) in
+    table     the noise-weighted mismatch (:func:`acoustics.transients.validation.noise_weighted_mismatch`) in
               5 ms around the injected peak: of the residual (mm_de), of the input without extraction
               (mm_raw) and, with ``--phase1``, of the residual of a second network on the same
               injections (mm_p1). Noise spectrum: Welch (4096 points) of the noise segment without
               the injection. Injections on a segment used in phase 2 of the training are left out.
 
-The thesis ran ``neutrino`` and ``bursts`` twice (``condor/mismatch.sub``): with the network of the
+The thesis ran ``neutrino`` and ``bursts`` twice: with the network of the
 thesis and with the network after phase 1 of the training (``--checkpoint``), into two folders.
 
 Usage
@@ -40,7 +40,9 @@ import numpy as np
 import pandas as pd
 from scipy.signal import welch
 
-from acoustics import data, deepextractor as de, injections, neutrino, validation
+from acoustics import data
+from acoustics.transients import separation as de, injections, validation
+from acoustics.neutrino import neutrino
 
 FS = de.FS
 N_PAD = neutrino.TEMPLATE_SAMPLES       # bursts are zero-padded to the length of the ACoRNE templates

@@ -1,4 +1,4 @@
-"""Noise spectra of both sites (Section 4.1, Tables 3.2 and 4.1, Appendix A).
+"""Noise spectra of both sites (Section 4.1, Tables 3.2 and 4.1).
 
 AMADEUS, one job per run (Condor), then a merge on the login node:
     amadeus         PSD per hydrophone of one run: median in dB over the clean timeslices and
@@ -36,7 +36,8 @@ import time
 
 import numpy as np
 
-from acoustics import data, psd
+from acoustics import data
+from acoustics.ambient import psd
 
 
 def save_npz(path, **arrays):

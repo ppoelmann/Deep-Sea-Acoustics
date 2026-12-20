@@ -8,5 +8,5 @@ version = "1.0.0"
 description = "Analysis code of the MSc thesis on ambient noise and transients at the AMADEUS and Pylos sites"
 requires-python = ">=3.11"
 
-[tool.setuptools]
-packages = ["acoustics"]
+[tool.setuptools.packages.find]
+include = ["acoustics*"]

@@ -1,8 +1,8 @@
-"""Two-term model of the coherence per data block (Sections 4.5 and 4.6, Figures 4.15 to 4.19).
+"""Two-term model of the coherence per data block (Section 4.5, Figures 4.9 and 4.15 to 4.18).
 
 The model of a vertical pair is a_s * (surface-noise field of Cron and Sherman) + a_h * (plane wave at
 elevation theta_0), fitted between 1.5 and 9 kHz to the mean complex coherence of the vertical pairs of a
-storey in one data block (:func:`acoustics.directionality.fit_two_terms`). A block is fitted when every
+storey in one data block (:func:`acoustics.ambient.directionality.fit_two_terms`). A block is fitted when every
 vertical pair of the storey has at least 200 Welch segments in it. All steps run on the login node.
 
 blocks   storey 6, every block (d = 0.855 m). Output: run, rec, ss, kn, a_s, a_h, theta0, not_described,
@@ -28,7 +28,8 @@ import os
 
 import numpy as np
 
-from acoustics import data, directionality as dr
+from acoustics import data
+from acoustics.ambient import directionality as dr
 
 # Distance of the vertical pairs per storey in m, as used in the thesis: the mean separation of the vertical
 # pairs present in the first 200 runs of the per-run coherence. The plain mean over the pairs of a storey

@@ -1,6 +1,6 @@
 """Search for the transients closest to a simulated neutrino pulse (Section 6.1, fig:ch6-kandidaten).
 
-See :mod:`acoustics.candidates` for the measures and the events.
+See :mod:`acoustics.neutrino.candidates` for the measures and the events.
 
 Steps
     saturation  per AMADEUS event above DE SNR 5: does the raw recording saturate within +-2 ms
@@ -16,7 +16,7 @@ Steps
 Usage
     python pipeline/candidates.py saturation --events output/events --out output/candidates
     python pipeline/candidates.py list --events output/events --efficiency output/efficiency --out output/candidates
-    python pipeline/candidates.py run --shard 0 --out output/candidates          (condor/candidates.sub, 60 shards)
+    python pipeline/candidates.py run --shard 0 --out output/candidates          (60 shards)
     python pipeline/candidates.py join --out output/candidates
 
 Input: amadeus_groups.pkl and pylos.pkl of ``pipeline/catalogue.py``; ``<efficiency>/{amadeus,pylos}_neutrino``
@@ -33,7 +33,9 @@ import time
 import numpy as np
 import pandas as pd
 
-from acoustics import candidates, catalogue, data, deepextractor as de
+from acoustics import data
+from acoustics.transients import catalogue, separation as de
+from acoustics.neutrino import candidates
 
 FS = de.FS
 TEXT = {"run": str, "key": str}

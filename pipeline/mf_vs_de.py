@@ -1,4 +1,4 @@
-"""Matched filter against DeepExtractor at an equal false-alarm rate (Section 6.2, Figure 6.3).
+"""Matched filter against DeepExtractor at an equal false-alarm rate (Section 6.2, Figures 6.4 and 6.5).
 
 Both searches run on the same segments of 2 s that were not used in training, once in the
 recorded noise and once in the same noise with random Fourier phases (Gaussian noise with the
@@ -38,7 +38,9 @@ import time
 import numpy as np
 import pandas as pd
 
-from acoustics import data, deepextractor as de, injections, neutrino
+from acoustics import data
+from acoustics.transients import separation as de, injections
+from acoustics.neutrino import neutrino
 
 N_SHARDS = 20
 N_NOISE = 80                       # at most this many noise segments per shard

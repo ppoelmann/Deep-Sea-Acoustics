@@ -92,6 +92,17 @@ def unreliable_band(ax, upto_khz=HIGHPASS_KHZ):
     ax.axvspan(ax.get_xlim()[0], upto_khz, color="0.90", lw=0, zorder=0)
 
 
+def appendix_axes(fig):
+    """Axes and grid of the appendix figures: tick labels on every y axis and a light grid behind the data.
+
+    The figures of the main text stay bare; the appendix scripts call this just before they save.
+    """
+    for ax in fig.axes:
+        ax.grid(True, which="major", color="0.88", lw=0.5)
+        ax.set_axisbelow(True)
+        ax.tick_params(labelleft=True)
+
+
 def save(fig, name, **kw):
     """Write <OUTPUT_DIR>/<name>.png and .pdf (keywords go to savefig); returns the path without extension."""
     path = os.path.join(OUTPUT_DIR, name)

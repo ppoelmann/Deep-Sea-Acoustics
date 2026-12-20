@@ -3,7 +3,7 @@
 run     one run: per data block the whitened cross-correlation of the vertical baselines (0.86 m
         within a storey, 15 m and 125 m between storeys), the direction of the strongest source
         per storey, the correlation between storeys 6 and 22 and the positioning pings
-        (:mod:`acoustics.interstorey`). Output <out>/<run>.json.
+        (:mod:`acoustics.ambient.interstorey`). Output <out>/<run>.json.
 table   all runs into one csv, one row per block, with the wind speed and sea state of the run.
 
 Usage
@@ -20,7 +20,8 @@ import time
 
 import pandas as pd
 
-from acoustics import data, interstorey
+from acoustics import data
+from acoustics.ambient import interstorey
 
 
 def cmd_run(a):

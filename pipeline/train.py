@@ -7,8 +7,8 @@
 The data are made while training (on the fly); nothing but the model is written to disk. Every
 epoch gets fresh training tiles with fresh injections; the validation tiles are fixed (their
 seed depends on the index only), so that the validation loss, which steers the learning rate
-and the early stop, compares like with like between epochs. See acoustics/training.py for the
-data and docs/PORTING_NOTES.md for the run of the thesis.
+and the early stop, compares like with like between epochs. See acoustics/transients/training.py for the
+data.
 
 Phase 1  U-Net from scratch on simulated tiles: LR 1e-4, 32,000 training and 4000 validation
          tiles per epoch, at most 300 epochs. Writes best_optimizer.pt besides the model.
@@ -20,7 +20,7 @@ Both     batch 32, MSE loss, Adam, learning rate x0.1 after 4 epochs without a n
          validation loss, early stop after 9 (phase 1) or 8 (phase 2) such epochs; AMP off (the
          remedy against a NaN loss with this model).
 
-Output in --out: best_model.pt and scaler.pkl (what acoustics.deepextractor.load reads),
+Output in --out: best_model.pt and scaler.pkl (what acoustics.transients.separation.load reads),
 resume.pt (written every epoch; a job that stops on its time limit resumes from it),
 losses.csv (training and validation loss per epoch), training_loss.png and DONE.
 
@@ -45,8 +45,8 @@ from deepextractor.utils.io import check_accuracy
 from sklearn.preprocessing import StandardScaler
 from torch.optim.lr_scheduler import ReduceLROnPlateau
 
-from acoustics import deepextractor as de
-from acoustics import training as tr
+from acoustics.transients import separation as de
+from acoustics.transients import training as tr
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402

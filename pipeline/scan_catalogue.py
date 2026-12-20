@@ -15,8 +15,8 @@ Usage
 
 The output file is output/.../<run or file>[_s<start>].csv; an existing file is not overwritten.
 Next to it, <...>.json records the start time of every scanned piece of 8 s: the live time of the
-scan (7 windows of 2 s cover one piece; see acoustics.catalogue.LIVE_S_PER_WINDOW). Every row also
-holds the window score ``d`` (acoustics.events.window_score), used by the tables of the hydrophones
+scan (7 windows of 2 s cover one piece; see acoustics.transients.catalogue.LIVE_S_PER_WINDOW). Every row also
+holds the window score ``d`` (acoustics.transients.events.window_score), used by the tables of the hydrophones
 other than 12880.
 """
 import argparse
@@ -26,7 +26,8 @@ import time
 import numpy as np
 import pandas as pd
 
-from acoustics import catalogue, data, deepextractor as de, events
+from acoustics import data
+from acoustics.transients import catalogue, separation as de, events
 
 WINDOW_S = 2.0
 STEP_S = 1.0

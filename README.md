@@ -1,87 +1,101 @@
-# thesis-code
+# Deep-Sea Acoustic Noise and Transients
 
-Analysis code behind the MSc thesis *(title)*, P. Poelmann, TU Delft / Nikhef, 2026.
-The thesis studies the ambient noise and the transients in the deep sea at the
-AMADEUS hydrophones of the ANTARES telescope and at the Pylos site, and what they
-mean for the acoustic detection of ultra-high-energy neutrinos.
+Code of the MSc thesis *Deep-Sea Acoustic Noise and Transients: Background studies for acoustic neutrino detection in the Mediterranean Sea*, P. Poelmann, TU Delft and Nikhef, 2026.
+It reads the recordings of the AMADEUS hydrophones of ANTARES and of a recorder near Pylos, describes the ambient noise and finds the transients with the neural network DeepExtractor.
 
-## Layout
+Every topic has its own folder with the code and one notebook that shows how it works. Start with `acoustics/read_data.ipynb`.
 
-| Folder | Contents |
-|---|---|
-| `acoustics/` | the package that all scripts import |
-| `pipeline/` | the heavy processing steps, in the order of the table below |
-| `condor/` | job files for the steps that run on the Stoomboot cluster |
-| `figures/` | one script per figure or table of the thesis, per chapter |
-| `docs/` | data locations and the list figure → script → data |
+## Files
+```
+acoustics/                    the code per topic
+  read_data.ipynb             example: from a ROOT file to a noise spectrum
+  extract.py                  ROOT file to sound per hydrophone
+  data.py                     opening the recordings, clean time slices, calibration
+  style.py                    figure style
+  ambient/
+    ambient_noise.ipynb       example: the noise of one run and its directions
+    psd.py                    noise spectra of both sites
+    spectra.py                noise model: floor, wind noise, absorption
+    directionality.py         coherence of hydrophone pairs, model with two terms
+    interstorey.py            cross-correlation within and between storeys
+    theory.py                 theoretical noise fields
+  transients/
+    transients.ipynb          example: from two seconds of sound to a click train
+    separation.py             background and residual with DeepExtractor
+    events.py                 finding events in the residual
+    catalogue.py              catalogue tables and the direction of an event
+    groups.py                 click trains and groups
+    backgrounds.py            segments of recorded noise
+    training.py               training data of the network
+    injections.py             signals added to recorded noise
+    validation.py             injection tests
+  neutrino/
+    neutrino_pulses.ipynb     example: a simulated pulse hidden in recorded noise
+    neutrino.py               neutrino pulses and the matched filter
+    candidates.py             transients that resemble a neutrino pulse
+pipeline/                     scripts that apply the code to the data
+  psd.py                      spectra of all runs
+  psd_sea_state.py            median spectrum per sea state
+  noise_model.py              fit of the noise model
+  coherence.py                coherence of the hydrophone pairs
+  two_terms.py                fit of the model with two terms
+  interstorey.py              cross-correlation between storeys
+  noise_segments.py           noise for the training and the injections
+  train.py                    training of DeepExtractor
+  scan_catalogue.py           search for transients in one run or recording
+  catalogue.py                search results to catalogue tables
+  export_catalogue.py         tables of data/catalogue
+  efficiency.py               share of injected signals that is found
+  mismatch.py                 shape of the residual against the injected signal
+  candidates.py               search for transients that resemble a neutrino pulse
+  mf_vs_de.py                 matched filter against DeepExtractor
+data/                         wind, sea state, calibration
+  catalogue/                  list of all transients
+tests/test_core.py            checks on synthetic data
+```
+
+## acoustics
+Reading the data. `extract.py` turns an ANTARES ROOT file into sound per hydrophone. `data.py` opens these runs and the Pylos recordings, selects the clean time slices and applies the calibration.
+
+- Notebook: `read_data.ipynb`, from a ROOT file to a noise spectrum
+
+## acoustics/ambient
+The ambient noise (Chapters 3 and 4): spectra and the noise model (`psd.py`, `spectra.py`), the coherence between hydrophones and the model with two terms (`directionality.py`), the cross-correlation between storeys (`interstorey.py`) and the noise fields (`theory.py`).
+
+- Notebook: `ambient_noise.ipynb`, the noise of one run and the directions from which it arrives
+
+## acoustics/transients
+The transients (Chapter 5): splitting a recording into background and residual with DeepExtractor (`separation.py`), finding events (`events.py`), the catalogue and the directions (`catalogue.py`), click trains (`groups.py`), and the training and tests of the network (`training.py`, `backgrounds.py`, `injections.py`, `validation.py`).
+
+- Notebook: `transients.ipynb`, from two seconds of sound to a click train and its direction
+
+## acoustics/neutrino
+The neutrino pulses, the matched filter (`neutrino.py`) and the search for transients that resemble a neutrino pulse (`candidates.py`), Chapters 2 and 6.
+
+- Notebook: `neutrino_pulses.ipynb`, a simulated pulse hidden in recorded noise
+
+## pipeline
+Scripts that apply these methods to all data, such as the fit of the noise model (`noise_model.py`), the training of the network (`train.py`) and the search for transients (`scan_catalogue.py`, `catalogue.py`). Most of them take one run or recording at a time. Every script explains its arguments with `--help` and writes to `output/`.
+
+## data
+Small tables with the wind, the sea state and the calibration. The folder `data/catalogue` holds the list of all transients, 338,188 at AMADEUS and 925,923 at Pylos, with its own README. It can be used without the recordings.
 
 ## Installation
-
 ```bash
 mamba env create -f environment.yml
 mamba activate thesis-code
+pip install -e .
+python tests/test_core.py      # optional check, needs no data
 ```
 
-DeepExtractor (T. Dooney, MIT licence) is installed as a dependency at the commit used in the thesis.
-Install this repository into the environment with `pip install -e .`, or run the scripts from the
-repository root with `PYTHONPATH=.`.
+Not in this repository:
+- **Recordings.** They belong to the ANTARES and KM3NeT collaborations.
+- **Trained network.** The notebooks expect `best_model.pt` and `scaler.pkl` in `models/amadeus_short_phase2`.
+- **Neutrino pulses.** The ACoRNE templates are in [Telescope_studies](https://github.com/ejbuis/Telescope_studies), folder `template_banks`.
 
-Check the installation with the synthetic tests (no data needed; `pytest tests` works too when
-pytest is installed):
+The places of these files can be set with environment variables, listed at the top of `acoustics/data.py`.
 
-```bash
-python tests/test_core.py
-```
-
-## Data
-
-The recordings are not part of this repository. The scripts find them through environment
-variables; the defaults are the locations on the Nikhef file systems.
-
-| Variable | Contents |
-|---|---|
-| `ACOUSTICS_EXTRACTED` | AMADEUS runs extracted with `python -m acoustics.extract` |
-| `ACOUSTICS_PYLOS_WAV` | Pylos recordings (WAV, 144 kHz) |
-| `ACOUSTICS_NOISE_AMADEUS`, `ACOUSTICS_NOISE_PYLOS` | noise segments of 2 s for the injections |
-| `ACOUSTICS_JASPER` | simulated neutrino pulses (JASPER tables, 144 kHz) |
-| `ACOUSTICS_ACORNE` | ACoRNE templates of the matched filter |
-| `ACOUSTICS_CHECKPOINT` | trained DeepExtractor network |
-| `ACOUSTICS_DATA` | small tables shipped in `data/` (wind and sea state per run, calibrations, the run list of the noise pool, the PSD of the simulated training noise) |
-| `ACOUSTICS_FIGURES` | where the figure scripts write (default `output/figures`) |
-
-The AMADEUS noise segments of the injections are 2000 rows of the training pool of 33,119
-segments (`pipeline/noise_segments.py`); the Pylos ones are in the units of the WAV files, not
-in Pa. `docs/figures.md` lists the input of every figure.
-
-## Running
-
-Every step writes into `output/` and never overwrites a file that exists. Long steps run on
-HTCondor through `condor/python.sh`, on CPU only, except the training (`condor/train.sub`, one
-GPU). Submit one test job first and compare it with an earlier run.
-
-| Step | Command | Thesis |
-|---|---|---|
-| extract AMADEUS runs from the ROOT files | `python -m acoustics.extract <run>` | Ch. 3 |
-| AMADEUS spectra per run | `pipeline/psd.py amadeus`, `condor/psd.sub`; then `pipeline/psd.py amadeus-merge` (storey 22: `--sensors 13200-13205` into its own directory, merged into `output/psd_amadeus_st22_per_run.npz`) | Sec. 3.3, 4.1, App. A |
-| Pylos spectra per 10 s segment | `pipeline/psd.py pylos-filters` (Condor), `pylos-clean`, `pylos-spectra` (Condor), `pylos-merge` | Sec. 4.1 |
-| median spectrum per sea state, both sites | `pipeline/psd_sea_state.py amadeus`, `pipeline/psd_sea_state.py pylos` | Figs. 4.1, 4.2 |
-| coherence of all hydrophone pairs per run | `pipeline/coherence.py pairs`, `condor/coherence.sub`; then `pipeline/coherence.py reduce` | Sec. 4.2-4.4, App. A |
-| coherence of the vertical pairs per data block | `pipeline/coherence.py blocks`, `condor/coherence.sub MODE=blocks` | Sec. 4.5, 4.6 |
-| two-term fits per block | `pipeline/two_terms.py blocks`, `bands`, `storeys` | Figs. 4.15-4.19 |
-| cross-correlation per block between storeys | `pipeline/interstorey.py run`, `condor/interstorey.sub`; then `pipeline/interstorey.py table` | Sec. 4.4, Figs. 4.12, 4.14, 4.16 |
-| noise segments of 2 s | `pipeline/noise_segments.py run`, `condor/noise_segments.sub`; then `merge`, `subset`; Pylos: `pipeline/noise_segments.py pylos` | Sec. 5.1, 5.2, Ch. 6 |
-| DeepExtractor training | `pipeline/train.py 1`, then `pipeline/train.py 2`, `condor/train.sub` (GPU) | Sec. 5.1, App. B |
-| transient catalogue | `pipeline/scan_catalogue.py`, `condor/scan_catalogue.sub` (one folder `h<sensor>` per hydrophone of storey 6; Pylos: one folder of shards) | Sec. 5.3 |
-| catalogue tables, live time, blocks and sea state | `pipeline/catalogue.py amadeus`, `pipeline/catalogue.py pylos` (`condor/catalogue.sub`; Pylos needs a worker node) | Sec. 5.3, Figs. 5.12-5.15 |
-| directions from the six hydrophones of storey 6 | `pipeline/catalogue.py directions` | Sec. 5.3, Figs. 5.16, 5.17 |
-| click trains and groups | `pipeline/catalogue.py groups` (tone table `data/amadeus_tones.csv.gz` as input) | Sec. 5.4, Figs. 5.19-5.23 |
-| injections at a peak SNR | `pipeline/efficiency.py`, `condor/efficiency.sub` | Sec. 5.2, Fig. 5.9, neutrino cluster of Sec. 6.1 |
-| matched filter against DeepExtractor | `pipeline/mf_vs_de.py run`, `condor/mf_vs_de.sub`, then `pipeline/mf_vs_de.py analyse` | Sec. 6.2, Fig. 6.3 |
-| figures | `python figures/<chapter>/<script>.py` (see `docs/figures.md`) | all |
-
-Each script explains its arguments in its docstring (`--help`). Example, one test injection on
-the login node:
-
-```bash
-python pipeline/efficiency.py amadeus neutrino --shard 0 --max-rows 2 --out output/test
-```
+## Credits
+- DeepExtractor was developed by T. Dooney (MIT licence) and is installed as a dependency.
+- The decoding of the ROOT files in `extract.py` follows `analyse_awf.py`, and the hydrophone positions come from `aTools.py`, both from the AMADEUS software of the ANTARES collaboration.
+- The ACoRNE templates come from the repository of H. Baetsen.

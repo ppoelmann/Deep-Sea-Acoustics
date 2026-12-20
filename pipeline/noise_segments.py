@@ -1,6 +1,6 @@
 """Noise segments of 2 s at 144 kHz for the training of DeepExtractor and for the injections.
 
-AMADEUS (see :mod:`acoustics.backgrounds`)
+AMADEUS (see :mod:`acoustics.transients.backgrounds`)
     run     one run: the segments of hydrophone 12880 and the tonal check of the run (Condor,
             one job per run). Output <out>/<run>.npz and <run>.json.
     merge   all runs into the pool, in the order of the sorted run names: <out>.npy (n x 288000,
@@ -32,7 +32,7 @@ import time
 import numpy as np
 import pandas as pd
 
-from acoustics import backgrounds as bg
+from acoustics.transients import backgrounds as bg
 from acoustics import data
 
 
