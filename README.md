@@ -7,51 +7,14 @@ Every topic has its own folder with the code and one notebook that shows how it 
 
 ## Files
 ```
-acoustics/                    the code per topic
-  read_data.ipynb             example: from a ROOT file to a noise spectrum
-  extract.py                  ROOT file to sound per hydrophone
-  data.py                     opening the recordings, clean time slices, calibration
-  style.py                    figure style
-  ambient/
-    ambient_noise.ipynb       example: the noise of one run and its directions
-    psd.py                    noise spectra of both sites
-    spectra.py                noise model: floor, wind noise, absorption
-    directionality.py         coherence of hydrophone pairs, model with two terms
-    interstorey.py            cross-correlation within and between storeys
-    theory.py                 theoretical noise fields
-  transients/
-    transients.ipynb          example: from two seconds of sound to a click train
-    separation.py             background and residual with DeepExtractor
-    events.py                 finding events in the residual
-    catalogue.py              catalogue tables and the direction of an event
-    groups.py                 click trains and groups
-    backgrounds.py            segments of recorded noise
-    training.py               training data of the network
-    injections.py             signals added to recorded noise
-    validation.py             injection tests
-  neutrino/
-    neutrino_pulses.ipynb     example: a simulated pulse hidden in recorded noise
-    neutrino.py               neutrino pulses and the matched filter
-    candidates.py             transients that resemble a neutrino pulse
-pipeline/                     scripts that apply the code to the data
-  psd.py                      spectra of all runs
-  psd_sea_state.py            median spectrum per sea state
-  noise_model.py              fit of the noise model
-  coherence.py                coherence of the hydrophone pairs
-  two_terms.py                fit of the model with two terms
-  interstorey.py              cross-correlation between storeys
-  noise_segments.py           noise for the training and the injections
-  train.py                    training of DeepExtractor
-  scan_catalogue.py           search for transients in one run or recording
-  catalogue.py                search results to catalogue tables
-  export_catalogue.py         tables of data/catalogue
-  efficiency.py               share of injected signals that is found
-  mismatch.py                 shape of the residual against the injected signal
-  candidates.py               search for transients that resemble a neutrino pulse
-  mf_vs_de.py                 matched filter against DeepExtractor
-data/                         wind, sea state, calibration
-  catalogue/                  list of all transients
-tests/test_core.py            checks on synthetic data
+acoustics/          the code, with one notebook per topic
+  ambient/          ambient noise
+  transients/       DeepExtractor and the transient catalogue
+  neutrino/         neutrino pulses and the matched filter
+pipeline/           scripts that apply the code to all data
+data/               wind, sea state, calibration
+  catalogue/        list of all transients
+tests/              checks on synthetic data
 ```
 
 ## acoustics
